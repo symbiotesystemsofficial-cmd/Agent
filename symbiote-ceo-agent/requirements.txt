@@ -7,4 +7,5 @@ python-dotenv
 fastapi
 uvicorn
 requests
+langchain
 langchain-community
