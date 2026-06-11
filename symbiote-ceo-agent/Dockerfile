@@ -10,6 +10,21 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 
+# Upgrade sqlite3 to >= 3.35.0 for Chroma compatibility
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    wget \
+    --no-install-recommends && \
+    wget https://www.sqlite.org/2023/sqlite-autoconf-3420000.tar.gz && \
+    tar xzf sqlite-autoconf-3420000.tar.gz && \
+    cd sqlite-autoconf-3420000 && \
+    ./configure --prefix=/usr/local && \
+    make && \
+    make install && \
+    cd .. && \
+    rm -rf sqlite-autoconf-3420000* && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
