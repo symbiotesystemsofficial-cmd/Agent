@@ -1,11 +1,4 @@
+langchain-groq
 crewai
-crewai-tools
-ollama
-n8n-client
-chromadb
 python-dotenv
-fastapi
-uvicorn
-requests
-langchain
-langchain-community
+flask
